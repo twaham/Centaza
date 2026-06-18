@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Centaza Plastics Limited — Manufacturers of polyethylene and polypropylene packaging materials in Dar es Salaam, Tanzania.">
+<title>Centaza Plastics Limited</title>
+<style>
+  :root {
+    --navy: #1a3a5c;
+    --navy2: #2e5a84;
+    --orange: #e87722;
+    --bg: #f4f7fa;
+    --text: #1a1a1a;
+    --muted: #6b7c93;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--white); }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .nav-logo { color: var(--white); font-size: 18px; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: #b8d9f0; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d2640 100%);
+    color: var(--white);
+    padding: 80px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: rgba(232,119,34,0.08);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 260px; height: 260px;
+    background: rgba(46,90,132,0.3);
+    border-radius: 50%;
+  }
+  .hero-tag { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.2; max-width: 680px; margin: 0 auto 18px; }
+  .hero h1 span { color: var(--orange); }
+  .hero p { font-size: 17px; color: #b8d9f0; max-width: 520px; margin: 0 auto 36px; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-primary { background: var(--orange); color: var(--white); padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; transition: opacity 0.2s; }
+  .btn-secondary { background: transparent; color: var(--white); padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.2s; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary:hover { border-color: var(--white); }
+
+  /* STATS */
+  .stats { background: var(--orange); padding: 28px 24px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 800px; margin: 0 auto; text-align: center; gap: 16px; }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--white); }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* PRODUCTS */
+  .section { padding: 64px 24px; }
+  .section-alt { background: var(--bg); }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 700; margin-bottom: 8px; }
+  .section h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .section-sub { font-size: 16px; color: var(--muted); max-width: 540px; line-height: 1.6; margin-bottom: 40px; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .product-card {
+    background: var(--white);
+    border: 1px solid #d8e4f0;
+    border-radius: 10px;
+    padding: 24px 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,58,92,0.1); }
+  .product-icon { font-size: 32px; margin-bottom: 12px; }
+  .product-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+  .product-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .product-uses { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .use-tag { background: #e8f2fc; color: var(--navy2); font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+
+  /* INDUSTRIES */
+  .industries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .industry-card { background: var(--white); border: 1px solid #d8e4f0; border-radius: 8px; padding: 18px 14px; text-align: center; }
+  .industry-icon { font-size: 26px; margin-bottom: 8px; }
+  .industry-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); }
+
+  /* WHY US */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .why-item { display: flex; gap: 14px; align-items: flex-start; }
+  .why-icon { width: 44px; height: 44px; background: var(--navy); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .why-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .why-item p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* CONTACT */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 640px) { .contact-wrap { grid-template-columns: 1fr; } }
+  .contact-info h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+  .contact-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; font-size: 14px; color: var(--text); line-height: 1.5; }
+  .contact-row .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; border: 1.5px solid #d0dde8; border-radius: 8px; padding: 11px 13px;
+    font-size: 14px; font-family: inherit; margin-bottom: 12px; color: var(--text);
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--navy2); }
+  .contact-form textarea { min-height: 100px; resize: vertical; }
+  .contact-form button {
+    width: 100%; background: var(--navy); color: var(--white); border: none; padding: 13px;
+    border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: opacity 0.2s;
+  }
+  .contact-form button:hover { opacity: 0.88; }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: #b8d9f0; padding: 32px 24px; text-align: center; }
+  footer .footer-logo { color: var(--white); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  footer .footer-logo span { color: var(--orange); }
+  footer p { font-size: 13px; line-height: 1.7; }
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* Coming soon banner */
+  .coming-soon {
+    background: #fff8e8;
+    border: 1.5px solid var(--orange);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    color: #7a4a00;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Centaza <span>Plastics</span></a>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#industries">Industries</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Dar es Salaam, Tanzania</div>
+  <h1>Flexible Packaging<br>Built for <span>East Africa</span></h1>
+  <p>Centaza Plastics manufactures high-quality polyethylene and polypropylene packaging for food producers, manufacturers, and industrial users across Tanzania.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#products">Our Products</a>
+    <a class="btn-secondary" href="#contact">Request a Quote</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div><div class="stat-num">PE &amp; PP</div><div class="stat-label">Film Materials</div></div>
+    <div><div class="stat-num">DSM</div><div class="stat-label">Dar es Salaam Based</div></div>
+    <div><div class="stat-num">B2B</div><div class="stat-label">Industrial & Food Grade</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-inner">
+    <div class="section-tag">What We Make</div>
+    <h2>Our Product Range</h2>
+    <p class="section-sub">We manufacture flexible film and bag products for food-grade and industrial applications, using polyethylene and polypropylene resins.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">🧴</div>
+        <h3>Polyethylene (PE) Film</h3>
+        <p>Plain and food-safe PE film in a range of gauges and widths for packaging applications.</p>
+        <div class="product-uses">
+          <span class="use-tag">LDPE</span><span class="use-tag">LLDPE</span><span class="use-tag">HDPE</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🛍️</div>
+        <h3>Food-Grade Bags</h3>
+        <p>Unlaminated bags certified for direct food contact — bread, salt, frozen chicken, ice, and more.</p>
+        <div class="product-uses">
+          <span class="use-tag">Bread</span><span class="use-tag">Salt</span><span class="use-tag">Frozen Food</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📦</div>
+        <h3>Blown PP Film</h3>
+        <p>Polypropylene blown film for packaging applications requiring clarity, stiffness, and heat resistance.</p>
+        <div class="product-uses">
+          <span class="use-tag">BOPP</span><span class="use-tag">Cast PP</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🏭</div>
+        <h3>Woven PP Liners</h3>
+        <p>Heavy-duty woven polypropylene bag liners for industrial and bulk packaging applications.</p>
+        <div class="product-uses">
+          <span class="use-tag">Industrial</span><span class="use-tag">Bulk Bags</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🧼</div>
+        <h3>Soap &amp; Detergent Packaging</h3>
+        <p>Custom-spec film bags for soap bars, powder detergents, and personal care products.</p>
+        <div class="product-uses">
+          <span class="use-tag">FMCG</span><span class="use-tag">Consumer Goods</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">❄️</div>
+        <h3>Frozen Food &amp; Ice Bags</h3>
+        <p>Durable, moisture-resistant PE bags suitable for ice cubes, frozen poultry, and cold-chain products.</p>
+        <div class="product-uses">
+          <span class="use-tag">Cold Chain</span><span class="use-tag">Moisture-Proof</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section section-alt" id="industries">
+  <div class="section-inner">
+    <div class="section-tag">Who We Serve</div>
+    <h2>Industries We Supply</h2>
+    <p class="section-sub">From bakeries to large food manufacturers, we supply packaging to businesses across Tanzania's food and industrial sectors.</p>
+    <div class="industries-grid">
+      <div class="industry-card"><div class="industry-icon">🍞</div><h4>Bakeries</h4></div>
+      <div class="industry-card"><div class="industry-icon">🧂</div><h4>Salt Producers</h4></div>
+      <div class="industry-card"><div class="industry-icon">🐔</div><h4>Poultry &amp; Frozen Foods</h4></div>
+      <div class="industry-card"><div class="industry-icon">🧼</div><h4>Soap Manufacturers</h4></div>
+      <div class="industry-card"><div class="industry-icon">🧊</div><h4>Ice Producers</h4></div>
+      <div class="industry-card"><div class="industry-icon">🏗️</div><h4>Industrial &amp; Construction</h4></div>
+      <div class="industry-card"><div class="industry-icon">🛒</div><h4>FMCG Brands</h4></div>
+      <div class="industry-card"><div class="industry-icon">🌾</div><h4>Agriculture</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-tag">Why Centaza</div>
+    <h2>Built for the Local Market</h2>
+    <p class="section-sub">We understand Tanzania's food industry because we're part of it. Fast turnaround, local support, and packaging that meets international food-safety standards.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">✅</div>
+        <div>
+          <h4>Food-Grade Certified</h4>
+          <p>Our food-contact films meet TBS and international food safety standards.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div>
+          <h4>Fast Turnaround</h4>
+          <p>Local manufacturing means shorter lead times and more responsive service than imports.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💬</div>
+        <div>
+          <h4>Direct Relationships</h4>
+          <p>Work directly with us — no middlemen, honest pricing, and genuine product support.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📐</div>
+        <div>
+          <h4>Custom Specifications</h4>
+          <p>We manufacture to your exact gauge, width, and quantity requirements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get in Touch</div>
+    <h2>Request a Quote</h2>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Centaza Plastics Limited</h3>
+        <div class="contact-row"><span class="icon">📍</span><span>Plot 141 Mwakalinga Street, Chang'ombe<br>Dar es Salaam, Tanzania</span></div>
+        <div class="contact-row"><span class="icon">📞</span><span>+255 713 471 250</span></div>
+        <div class="contact-row"><span class="icon">🕐</span><span>Monday – Friday: 8:00am – 5:00pm<br>Saturday: 8:00am – 1:00pm</span></div>
+        <div class="contact-row"><span class="icon">🏭</span><span>Manufacturers of PE film, PP film, food-grade bags, and industrial packaging</span></div>
+      </div>
+      <div class="contact-form">
+        <div class="coming-soon">⚠️ Online enquiry form coming soon — call or WhatsApp us directly.</div>
+        <input type="text" placeholder="Your Name" disabled>
+        <input type="text" placeholder="Company / Business Name" disabled>
+        <input type="tel" placeholder="Phone Number" disabled>
+        <textarea placeholder="What packaging do you need? (product, quantity, specs)" disabled></textarea>
+        <button disabled>Submit Enquiry (Coming Soon)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Centaza <span>Plastics</span> Limited</div>
+  <p>Plot 141 Mwakalinga Street, Chang'ombe, Dar es Salaam, Tanzania<br>
+  Tel: <a href="tel:+255713471250">+255 713 471 250</a> &nbsp;·&nbsp;
+  Manufacturers of flexible polyethylene and polypropylene packaging</p>
+  <p style="margin-top:12px; font-size:12px; color:#4a6a8a;">© 2026 Centaza Plastics Limited. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
