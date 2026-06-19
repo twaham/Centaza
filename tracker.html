@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mara Convoy Tracker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
+  .subtitle { font-size: 0.85rem; color: #94a3b8; margin-bottom: 32px; }
+  .card {
+    background: #1e2430;
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #2d3748;
+    background: #0f1117;
+    color: #f8fafc;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: #3b82f6; }
+  button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #startBtn { background: #16a34a; color: white; }
+  #startBtn:hover { background: #15803d; }
+  #stopBtn { background: #dc2626; color: white; display: none; margin-top: 10px; }
+  #stopBtn:hover { background: #b91c1c; }
+  .status-box {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #0f1117;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .status-row { display: flex; justify-content: space-between; padding: 4px 0; }
+  .status-label { color: #64748b; }
+  .status-val { color: #e2e8f0; font-weight: 500; }
+  .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .dot.green { background: #16a34a; animation: pulse 2s infinite; }
+  .dot.red { background: #dc2626; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Mara Convoy Tracker</h1>
+<p class="subtitle">Share your live position with Rupert</p>
+
+<div class="card">
+  <label for="deviceName">Your name / car ID</label>
+  <input type="text" id="deviceName" placeholder="e.g. Mitzi · Car 1" maxlength="40">
+
+  <label for="interval">Update every</label>
+  <select id="interval">
+    <option value="15000">15 seconds</option>
+    <option value="30000" selected>30 seconds</option>
+    <option value="60000">1 minute</option>
+  </select>
+
+  <button id="startBtn" onclick="startTracking()">Start Tracking</button>
+  <button id="stopBtn" onclick="stopTracking()">Stop Tracking</button>
+
+  <div class="status-box" id="statusBox">
+    <div class="status-row"><span class="status-label">Status</span><span class="status-val"><span class="dot" id="dot"></span><span id="statusState">Idle</span></span></div>
+    <div class="status-row"><span class="status-label">Lat</span><span class="status-val" id="latVal">—</span></div>
+    <div class="status-row"><span class="status-label">Lon</span><span class="status-val" id="lonVal">—</span></div>
+    <div class="status-row"><span class="status-label">Accuracy</span><span class="status-val" id="accVal">—</span></div>
+    <div class="status-row"><span class="status-label">Last sent</span><span class="status-val" id="lastSent">—</span></div>
+    <div class="status-row"><span class="status-label">Total pings</span><span class="status-val" id="sendCount">0</span></div>
+  </div>
+</div>
+
+<script>
+// Firebase Realtime Database — REST API (no SDK needed)
+// REPLACE with your Firebase project URL:
+const FIREBASE_URL = 'PENDING_FIREBASE_URL';
+
+let watchId = null;
+let intervalId = null;
+let lastPosition = null;
+let sendCount = 0;
+
+function startTracking() {
+  const device = document.getElementById('deviceName').value.trim();
+  if (!device) { alert('Please enter your name or car ID first.'); return; }
+  if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
+  if (FIREBASE_URL === 'PENDING_FIREBASE_URL') { alert('Tracker backend not yet configured. Check back shortly.'); return; }
+
+  document.getElementById('startBtn').style.display = 'none';
+  document.getElementById('stopBtn').style.display = 'block';
+  document.getElementById('statusBox').style.display = 'block';
+  setStatus('Acquiring GPS...', 'pending');
+
+  const interval = parseInt(document.getElementById('interval').value);
+  const key = device.replace(/[^a-zA-Z0-9_]/g, '_');
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    lastPosition = pos;
+    updateDisplay(pos);
+    sendLocation(key, device, pos);
+    intervalId = setInterval(() => {
+      if (lastPosition) sendLocation(key, device, lastPosition);
+    }, interval);
+  }, err => {
+    setStatus('GPS error: ' + err.message, 'error');
+  }, { enableHighAccuracy: true, timeout: 15000 });
+
+  watchId = navigator.geolocation.watchPosition(pos => {
+    lastPosition = pos;
+    updateDisplay(pos);
+  }, null, { enableHighAccuracy: true });
+}
+
+function stopTracking() {
+  if (watchId) navigator.geolocation.clearWatch(watchId);
+  if (intervalId) clearInterval(intervalId);
+  watchId = null; intervalId = null;
+  document.getElementById('startBtn').style.display = 'block';
+  document.getElementById('stopBtn').style.display = 'none';
+  setStatus('Stopped', 'idle');
+}
+
+function sendLocation(key, device, pos) {
+  const payload = {
+    device,
+    lat: pos.coords.latitude,
+    lon: pos.coords.longitude,
+    accuracy: Math.round(pos.coords.accuracy),
+    speed_kmh: pos.coords.speed != null ? Math.round(pos.coords.speed * 3.6) : null,
+    ts: Date.now()
+  };
+  fetch(`${FIREBASE_URL}/convoy/${key}.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(r => r.json()).then(() => {
+    sendCount++;
+    document.getElementById('sendCount').textContent = sendCount;
+    document.getElementById('lastSent').textContent = new Date().toLocaleTimeString();
+    setStatus('Live', 'green');
+  }).catch(() => setStatus('Send failed — retrying...', 'error'));
+}
+
+function updateDisplay(pos) {
+  document.getElementById('latVal').textContent = pos.coords.latitude.toFixed(6);
+  document.getElementById('lonVal').textContent = pos.coords.longitude.toFixed(6);
+  document.getElementById('accVal').textContent = Math.round(pos.coords.accuracy) + ' m';
+}
+
+function setStatus(text, state) {
+  document.getElementById('statusState').textContent = text;
+  const dot = document.getElementById('dot');
+  dot.className = 'dot';
+  if (state === 'green') dot.classList.add('green');
+  if (state === 'error') dot.classList.add('red');
+}
+</script>
+</body>
+</html>
